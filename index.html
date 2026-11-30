@@ -1,281 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boisseau Crys - Portfolio BTS SIO SISR</title>
+<meta name="description" content="Portfolio de Crys Boisseau, étudiant en BTS SIO option SISR : projets, stages, certifications et veille technologique.">
 <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.png">
-<div id="particles-js"></div>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{var t=localStorage.getItem("portfolio-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark")document.documentElement.classList.add("dark-theme")}catch(e){}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
 
-<!-- includes dynamiques -->
-<div id="header">
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm">
-        <div class="container-fluid">
-            <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Changer le mode clair/sombre">🌙</button>
-            <a class="navbar-brand portfolio-brand" href="#accueil">PORTFOLIO</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+<header class="bar" id="bar">
+  <a class="brand" href="#accueil"><span class="led"></span>Crys Boisseau</a>
+  <nav id="nav" aria-label="Navigation principale">
+    <a href="#accueil" class="nav-link">Accueil</a>
+    <a href="#formation" class="nav-link">Formation</a>
+    <div class="custom-dropdown">
+      <div class="nav-link-wrapper">
+        <a href="#parcours" class="nav-link">Parcours</a>
+        <button class="dropdown-arrow" aria-label="Ouvrir le sous-menu Parcours">▾</button>
+      </div>
+      <div class="dropdown-menu-custom">
+        <a href="#parcours-stages-plastivaloire">Stages</a>
+        <a href="#parcours-certifications">Certifications</a>
+        <a href="#parcours-competences">Compétences</a>
+      </div>
+    </div>
+    <div class="custom-dropdown">
+      <div class="nav-link-wrapper">
+        <a href="#projets" class="nav-link">Projets</a>
+        <button class="dropdown-arrow" aria-label="Ouvrir le sous-menu Projets">▾</button>
+      </div>
+      <div class="dropdown-menu-custom">
+        <a href="#projets-ap-millenuits">Ateliers de professionnalisation</a>
+      </div>
+    </div>
+    <a href="#veille" class="nav-link">Veille</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </nav>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Changer le thème">☾</button>
+  <button id="menu-btn" class="icon-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">☰</button>
+</header>
 
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <div class="navbar-nav custom-nav-layout text-center">
-                    <div class="nav-link-wrapper">
-                        <a href="#accueil" class="text-white-50 nav-link fs-5 fw-bold">Accueil</a>
-                    </div>
-                    <div class="nav-link-wrapper">
-                        <a href="#formation" class="text-white-50 nav-link fs-5 fw-bold">Formation</a>
-                    </div>
-                    <div class="nav-item custom-dropdown">
-                        <div class="nav-link-wrapper">
-                            <a href="#parcours" class="text-white-50 nav-link fs-5 fw-bold">Parcours</a>
-                            <button class="dropdown-arrow" aria-label="Ouvrir le menu parcours">▾</button>
-                        </div>
-                        <div class="dropdown-menu-custom">
-                            <a href="#parcours-stages-plastivaloire" class="sub-nav-link">Stages</a>
-                            <a href="#parcours-certifications" class="sub-nav-link">Certifications</a>
-                            <a href="#parcours-competences" class="sub-nav-link">Compétences</a>
-                        </div>
-                    </div>
-                    <div class="nav-item custom-dropdown">
-                        <div class="nav-link-wrapper">
-                            <a href="#projets" class="text-white-50 nav-link fs-5 fw-bold">Projets</a>
-                            <button class="dropdown-arrow" aria-label="Ouvrir le menu projets">▾</button>
-                        </div>
-                        <div class="dropdown-menu-custom">
-                            <a href="#projets-ap-millenuits" class="sub-nav-link">AP</a>
-                        </div>
-                    </div>
-                    <div class="nav-link-wrapper">
-                        <a href="#veille" class="text-white-50 nav-link fs-5 fw-bold">Veille</a>
-                    </div>
-                    <div class="nav-link-wrapper">
-                        <a href="#contact" class="text-white-50 nav-link fs-5 fw-bold">Contact</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </nav>
-</div>
-
-<main class="container-fluid p-0">
-
-  <section id="accueil" class="page-section min-vh-100 d-flex align-items-center justify-content-center text-center">
-    <div class="text-dark">
-      <h1 id="nom" class="display-1 fw-bold"></h1>
-      <p class="lead display-6 fst-italic bg-primary p-2 bg-opacity-10">
-        Étudiant BTS SIO SISR à Paul Louis Courier
-      </p>
-      <a href="#projets-ap-millenuits" class="btn btn-primary btn-lg">Mes projets</a>
+<main>
+  <section id="accueil" class="page-section">
+    <div class="container hero">
+      <p class="status"><span class="led"></span>BTS SIO option SISR, lycée Paul Louis Courier, Tours</p>
+      <h1 id="nom">Boisseau<br>Crys</h1>
+      <p class="lead">J'installe, configure et sécurise des réseaux et des systèmes informatiques.</p>
+      <div class="hero-actions">
+        <a href="#projets-ap-millenuits" class="btn-red-custom">Voir mes projets</a>
+        <a href="pdf/CV/CV-Crys-Boisseau-2026.pdf" target="_blank" class="btn-ghost">Mon CV</a>
+        <a href="#contact" class="btn-ghost">Me contacter</a>
+      </div>
+      <div class="quick">
+        <a href="#parcours-stages-plastivaloire"><strong>Stages</strong><span>Plastivaloire, Econocom</span></a>
+        <a href="#parcours-certifications"><strong>Certifications</strong><span>ANSSI, Cisco, OpenClassrooms</span></a>
+        <a href="#parcours-competences"><strong>Compétences</strong><span>Réseaux, systèmes, virtualisation</span></a>
+        <a href="#veille"><strong>Veille</strong><span>Cybersécurité et vulnérabilités</span></a>
+      </div>
     </div>
   </section>
-
-  <section id="formation" class="page-section d-none min-vh-100 d-flex align-items-center"></section>
-  <section id="parcours" class="page-section d-none min-vh-100 d-flex align-items-center"></section>
-  <section id="parcours-stages-plastivaloire" class="page-section d-none min-vh-100 d-flex align-items-center"></section>
-  <section id="parcours-stages-econocom" class="page-section d-none min-vh-100 d-flex align-items-center"></section>
-  <section id="parcours-certifications" class="page-section d-none min-vh-100 d-flex align-items-center"></section>
-  <section id="parcours-competences" class="page-section d-none min-vh-100 d-flex align-items-center"></section>
-  <section id="projets" class="page-section d-none min-vh-100 d-flex align-items-center"></section>
-  <section id="projets-ap-millenuits" class="page-section d-none min-vh-100 d-flex align-items-center"></section>
-  <section id="contact" class="page-section d-none min-vh-100 d-flex align-items-center"></section>
-  <section id="veille" class="page-section d-none min-vh-100 d-flex align-items-center"></section>
-
+  <section id="formation" class="page-section" hidden></section>
+  <section id="parcours" class="page-section" hidden></section>
+  <section id="parcours-stages-plastivaloire" class="page-section" hidden></section>
+  <section id="parcours-stages-econocom" class="page-section" hidden></section>
+  <section id="parcours-certifications" class="page-section" hidden></section>
+  <section id="parcours-competences" class="page-section" hidden></section>
+  <section id="projets" class="page-section" hidden></section>
+  <section id="projets-ap-millenuits" class="page-section" hidden></section>
+  <section id="contact" class="page-section" hidden></section>
+  <section id="veille" class="page-section" hidden></section>
 </main>
 
-<div id="footer"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<footer class="footer-bg">
+  <div class="container"><p class="mb-0">&copy; Boisseau Crys, portfolio BTS SIO SISR</p></div>
+</footer>
 
 <script>
+function openPDF(path) { window.open(path, "_blank"); }
+
 document.addEventListener("DOMContentLoaded", () => {
+  const root = document.documentElement, bar = document.getElementById("bar");
 
-    /* =========================
-       LOAD HTML (INCLUDES)
-    ========================== */
+  /* Thème */
+  const toggle = document.getElementById("theme-toggle");
+  const syncToggle = () => {
+    const dark = root.classList.contains("dark-theme");
+    toggle.textContent = dark ? "☀" : "☾";
+    toggle.setAttribute("aria-label", dark ? "Passer en mode clair" : "Passer en mode sombre");
+  };
+  toggle.addEventListener("click", () => {
+    root.classList.toggle("dark-theme");
+    try { localStorage.setItem("portfolio-theme", root.classList.contains("dark-theme") ? "dark" : "light"); } catch (e) {}
+    syncToggle();
+  });
+  syncToggle();
 
-    function loadHTML(id, file) {
-        return fetch(file)
-            .then(res => res.text())
-            .then(data => {
-                const el = document.getElementById(id);
-                if (el) el.innerHTML = data;
-            });
-    }
+  /* Menu mobile et sous-menus */
+  const menuBtn = document.getElementById("menu-btn");
+  const setMenu = (open) => { bar.classList.toggle("nav-open", open); menuBtn.setAttribute("aria-expanded", open); };
+  menuBtn.addEventListener("click", () => setMenu(!bar.classList.contains("nav-open")));
+  document.addEventListener("click", (e) => {
+    const arrow = e.target.closest(".dropdown-arrow");
+    const parent = arrow && arrow.closest(".custom-dropdown");
+    document.querySelectorAll(".custom-dropdown.open").forEach(el => { if (el !== parent) el.classList.remove("open"); });
+    if (parent) parent.classList.toggle("open");
+  });
 
-    function initThemeToggle() {
-        const root = document.documentElement;
-        const toggle = document.getElementById("theme-toggle");
-        if (!toggle) return;
+  /* Pages (chargées depuis vues/) */
+  const views = [
+    ["formation", "vues/formation.html"],
+    ["parcours", "vues/parcours.html"],
+    ["parcours-stages-plastivaloire", "vues/parcours-stages/parcours-stages-plastivaloire.html"],
+    ["parcours-stages-econocom", "vues/parcours-stages/parcours-stages-econocom.html"],
+    ["parcours-certifications", "vues/parcours-certifications/parcours-certifications.html"],
+    ["parcours-competences", "vues/parcours-competences/parcours-competences.html"],
+    ["projets", "vues/projets.html"],
+    ["projets-ap-millenuits", "vues/projets-ap/projets-ap-millenuits.html"],
+    ["contact", "vues/contact.html"],
+    ["veille", "vues/veille-technologique.html"]
+  ];
+  Promise.all(views.map(([id, file]) =>
+    fetch(file).then(r => r.text()).then(html => { document.getElementById(id).innerHTML = html; })
+  )).then(() => { if (location.hash) showSection(location.hash.slice(1)); });
 
-        const savedTheme = localStorage.getItem("portfolio-theme");
-        const defaultTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        const currentTheme = savedTheme || defaultTheme;
+  const sections = document.querySelectorAll(".page-section");
+  function showSection(id, push) {
+    const target = document.getElementById(id || "accueil");
+    if (!target) return;
+    sections.forEach(s => s.hidden = s !== target);
+    window.scrollTo({ top: 0 });
+    document.querySelectorAll(".active-link").forEach(el => el.classList.remove("active-link"));
+    document.querySelectorAll(`a[href="#${target.id}"]`).forEach(el => el.classList.add("active-link"));
+    setMenu(false);
+    if (push) history.pushState(null, "", `#${target.id}`);
+  }
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[href^='#']");
+    if (!link) return;
+    const id = link.getAttribute("href").slice(1);
+    if (!id || !document.getElementById(id)) return;
+    e.preventDefault();
+    document.querySelectorAll(".custom-dropdown.open").forEach(el => el.classList.remove("open"));
+    showSection(id, true);
+  });
+  window.addEventListener("popstate", () => showSection(location.hash.slice(1)));
+  showSection(location.hash.slice(1));
 
-        const applyTheme = (theme) => {
-            
-            const navbar = document.querySelector(".navbar");
-
-            if (theme === "dark") {
-                root.classList.add("dark-theme");
-                root.classList.remove("light-theme");
-
-                if (navbar) {
-                    navbar.classList.remove("navbar-light");
-                    navbar.classList.add("navbar-dark");
-                }
-
-                toggle.textContent = "☀️";
-                toggle.setAttribute("aria-label", "Passer en mode clair");
-            } else {
-                root.classList.remove("dark-theme");
-                root.classList.add("light-theme");
-
-                if (navbar) {
-                    navbar.classList.remove("navbar-dark");
-                    navbar.classList.add("navbar-light");
-                }
-                
-                toggle.textContent = "🌙";
-                toggle.setAttribute("aria-label", "Passer en mode sombre");
-            }
-            localStorage.setItem("portfolio-theme", theme);
-        };
-
-        toggle.addEventListener("click", () => {
-            applyTheme(root.classList.contains("dark-theme") ? "light" : "dark");
-        });
-
-        applyTheme(currentTheme);
-    }
-
-    Promise.all([
-        loadHTML("header", "vues/header.html"),
-        loadHTML("formation", "vues/formation.html"),
-        loadHTML("parcours", "vues/parcours.html"),
-        loadHTML("parcours-stages-plastivaloire", "vues/parcours-stages/parcours-stages-plastivaloire.html"),
-        loadHTML("parcours-stages-econocom", "vues/parcours-stages/parcours-stages-econocom.html"),
-        loadHTML("parcours-certifications", "vues/parcours-certifications/parcours-certifications.html"),
-        loadHTML("parcours-competences", "vues/parcours-competences/parcours-competences.html"),
-        loadHTML("projets", "vues/projets.html"),
-        loadHTML("projets-ap-millenuits", "vues/projets-ap/projets-ap-millenuits.html"),
-        loadHTML("veille", "vues/veille-technologique.html"),
-        loadHTML("contact", "vues/contact.html"),
-        loadHTML("footer", "vues/footer.html")
-    ]).then(initThemeToggle);
-
-    /* =========================
-       NOM
-    ========================== */
-
-    const nomEl = document.getElementById("nom");
-    if (nomEl) nomEl.textContent = "Boisseau Crys";
-
-    /* =========================
-       PARTICLES
-    ========================== */
-
-    if (typeof particlesJS !== "undefined") {
-        particlesJS("particles-js", {
-            particles: {
-                number: { value: 25 },
-                color: { value: "#0d6efd" },
-                shape: { type: "circle" },
-                opacity: { value: 0.5 },
-                size: { value: 3, random: true },
-                line_linked: {
-                    enable: true,
-                    distance: 150,
-                    color: "#0d6efd",
-                    opacity: 0.4,
-                    width: 1
-                },
-                move: { enable: true, speed: 0.85 }
-            },
-            interactivity: {
-                detect_on: "window",
-                events: {
-                    onhover: { enable: true, mode: "grab" },
-                    onclick: { enable: true, mode: "push" }
-                }
-            }
-        });
-    }
-
-    /* =========================
-       SPA NAVIGATION CLEAN
-    ========================== */
-
-    const sections = document.querySelectorAll(".page-section");
-
-    function showSection(id) {
-        if (!id) id = "accueil";
-
-        const target = document.getElementById(id);
-        if (!target) return;
-
-        sections.forEach(sec => {
-            sec.classList.add("d-none");
-            sec.classList.remove("section-animate");
-        });
-
-        target.classList.remove("d-none");
-        void target.offsetWidth;
-        target.classList.add("section-animate");
-
-        window.scrollTo({ top: 0, behavior: "smooth" });
-
-        document.querySelectorAll(".active-link")
-            .forEach(el => el.classList.remove("active-link"));
-
-        document.querySelectorAll(`a[href="#${id}"]`)
-            .forEach(el => el.classList.add("active-link"));
-
-        history.pushState(null, "", `#${id}`);
-    }
-
-    document.addEventListener("click", (e) => {
-
-        const link = e.target.closest("a[href^='#']");
-        if (!link) return;
-
-        const id = link.getAttribute("href").replace("#", "");
-        if (!document.getElementById(id)) return;
-
-        e.preventDefault();
-        const isDropdownLink = Boolean(link.closest(".dropdown-menu-custom"));
-        const isMobile = window.matchMedia("(max-width: 991.98px)").matches;
-        if (!isDropdownLink || !isMobile) {
-            document.querySelectorAll(".custom-dropdown.open").forEach(el => el.classList.remove("open"));
-        }
-        showSection(id);
+  /* Fond : réseau de nœuds reliés, avec paquets qui circulent */
+  const cv = document.getElementById("net"), ctx = cv.getContext("2d");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, nodes = [], edges = [], packets = [];
+  const color = () => getComputedStyle(root).getPropertyValue("--accent").trim();
+  function build() {
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    const n = Math.round(Math.min(34, W * H / 38000));
+    nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18 }));
+    packets = [];
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    const c = color(); edges = [];
+    nodes.forEach(a => {
+      if (!calm) { a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1; }
     });
-
-    document.addEventListener("click", (e) => {
-
-        const btn = e.target.closest(".dropdown-arrow");
-        if (!btn) return;
-
-        const parent = btn.closest(".custom-dropdown");
-        if (!parent) return;
-
-        document.querySelectorAll(".custom-dropdown").forEach(el => {
-            if (el !== parent) el.classList.remove("open");
-        });
-
-        parent.classList.toggle("open");
-    });
-
-    /* =========================
-       BACK BUTTON
-    ========================== */
-
-    window.addEventListener("popstate", () => {
-        const id = window.location.hash.replace("#", "");
-        showSection(id);
-    });
-
-    /* =========================
-       INIT
-    ========================== */
-
-    showSection(window.location.hash.replace("#", ""));
-
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 190) { edges.push([a, b]); ctx.globalAlpha = (1 - d / 190) * .28; ctx.strokeStyle = c; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    ctx.globalAlpha = .45; ctx.fillStyle = c;
+    nodes.forEach(a => { ctx.fillRect(a.x - 3, a.y - 3, 6, 6); });
+    if (!calm && edges.length && packets.length < 7 && Math.random() < .03) packets.push({ e: edges[Math.floor(Math.random() * edges.length)], t: 0 });
+    packets = packets.filter(p => p.t < 1);
+    ctx.globalAlpha = .9;
+    packets.forEach(p => { p.t += .012; const [a, b] = p.e; ctx.beginPath(); ctx.arc(a.x + (b.x - a.x) * p.t, a.y + (b.y - a.y) * p.t, 2.5, 0, 7); ctx.fill(); });
+    if (!calm) requestAnimationFrame(frame);
+  }
+  build(); frame();
+  addEventListener("resize", () => { build(); if (calm) frame(); });
 });
 </script>
+</body>
+</html>
