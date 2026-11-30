@@ -58,7 +58,7 @@ a{color:var(--accent)}
 .page-head .h5{font:500 1.15rem 'Instrument Sans'!important}
 main p{max-width:72ch}
 /* Accueil */
-.hero{min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;padding:3rem 0 2rem}
+.hero{min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;padding:3rem 1rem 2rem}
 .hero .status{display:flex;align-items:center;gap:.6rem;color:var(--mute);font-weight:500;margin-bottom:1.5rem}
 .hero h1{font-size:clamp(3.2rem,11vw,8rem);font-weight:800;letter-spacing:-.045em;line-height:.92;margin:0 0 1.5rem}
 .hero .lead{font-size:clamp(1.1rem,2vw,1.4rem);max-width:34ch;color:var(--mute);margin-bottom:2rem}
@@ -148,7 +148,7 @@ img,video{max-width:100%}
  .row{--bs-gutter-y:1rem}
 
  /* Accueil */
- .hero{padding:2rem 0 1.5rem}
+ .hero{padding:2rem 1rem 1.5rem}
  .hero h1{font-size:clamp(2.8rem,16vw,4.5rem)}
  .hero .lead{max-width:none}
  .hero-actions{flex-direction:column}
